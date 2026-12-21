@@ -150,12 +150,14 @@ static NSArray<NOVASMSItem *> *NOVAScanMessages(void) {
 %hook CKConversationListController
 - (void)viewDidAppear:(BOOL)animated {
     %orig;
-    self.navigationItem.rightBarButtonItem=[[UIBarButtonItem alloc] initWithTitle:@"NOVA" style:UIBarButtonItemStyleDone target:self action:@selector(nova_openShield)];
+    UIViewController *controller = (UIViewController *)self;
+    controller.navigationItem.rightBarButtonItem=[[UIBarButtonItem alloc] initWithTitle:@"NOVA" style:UIBarButtonItemStyleDone target:self action:@selector(nova_openShield)];
 }
 %new
 - (void)nova_openShield {
     NOVAShieldController *vc=[NOVAShieldController new];
     UINavigationController *nav=[[UINavigationController alloc] initWithRootViewController:vc];
-    nav.modalPresentationStyle=UIModalPresentationFullScreen; [self presentViewController:nav animated:YES completion:nil];
+    nav.modalPresentationStyle=UIModalPresentationFullScreen;
+    [(UIViewController *)self presentViewController:nav animated:YES completion:nil];
 }
 %end
