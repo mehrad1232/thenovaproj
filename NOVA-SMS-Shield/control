@@ -1,0 +1,9 @@
+Package: com.nova.smsshield
+Name: NOVA SMS Shield
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: A glass-style SMS promotion detector dashboard for jailbroken iOS 12.
+Maintainer: NOVA
+Author: NOVA
+Section: Tweaks
+Depends: mobilesubstrate
