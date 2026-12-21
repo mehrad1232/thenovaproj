@@ -104,6 +104,8 @@ static NSArray<NOVAItem *> *NOVAScan(void) {
     self.blocked=[NSMutableSet setWithArray:NOVAReadStore()[@"blocked"]?:@[]];
     self.items=@[];
     [self buildUI];
+    UIUserNotificationSettings *notificationSettings=[UIUserNotificationSettings settingsForTypes:(UIUserNotificationTypeAlert|UIUserNotificationTypeSound|UIUserNotificationTypeBadge) categories:nil];
+    [[UIApplication sharedApplication] registerUserNotificationSettings:notificationSettings];
     [self scanNow];
 }
 - (void)viewWillAppear:(BOOL)animated {
@@ -173,7 +175,10 @@ static NSArray<NOVAItem *> *NOVAScan(void) {
             if(!found.count && ![[NSFileManager defaultManager] isReadableFileAtPath:@"/var/mobile/Library/SMS/sms.db"])
                 self.status.text=@"SMS database unavailable · check jailbreak permissions";
             else self.status.text=[NSString stringWithFormat:@"Scan complete · %@ · auto-scan %@",[NSDateFormatter localizedStringFromDate:[NSDate date] dateStyle:NSDateFormatterNoStyle timeStyle:NSDateFormatterShortStyle],([NOVAReadStore()[@"autoScan"] respondsToSelector:@selector(boolValue)]&&![NOVAReadStore()[@"autoScan"] boolValue])?@"OFF":@"ON"];
-            NSInteger high=0;for(NOVAItem *it in found)if(it.score>=8)high++;
+            NSInteger high=0;NSMutableArray *fresh=[NSMutableArray array];NSMutableDictionary *store=[NOVAReadStore() mutableCopy];NSMutableSet *seen=[NSMutableSet setWithArray:store[@"notified"]?:@[]];
+            for(NOVAItem *it in found)if(it.score>=8){high++;NSString *key=[NSString stringWithFormat:@"%lu",(unsigned long)[[NSString stringWithFormat:@"%@|%@",it.sender,it.body] hash]];if(![seen containsObject:key]){[fresh addObject:it];[seen addObject:key];}}
+            NSArray *saved=seen.allObjects;if(saved.count>500)saved=[saved subarrayWithRange:NSMakeRange(saved.count-500,500)];store[@"notified"]=saved;NOVAWriteStore(store);
+            if(fresh.count){UILocalNotification *note=[UILocalNotification new];note.alertTitle=@"NOVA SMS Shield";note.alertBody=[NSString stringWithFormat:@"%lu new high-risk SMS detected. Open Messages to review.",(unsigned long)fresh.count];note.soundName=UILocalNotificationDefaultSoundName;note.applicationIconBadgeNumber=1;[[UIApplication sharedApplication] scheduleLocalNotification:note];}
             self.total.text=[NSString stringWithFormat:@"%lu",(unsigned long)found.count];self.risk.text=[NSString stringWithFormat:@"%ld HIGH RISK",(long)high];
             [self refreshList];
         });
