@@ -3,6 +3,8 @@
 <plist version="1.0"><dict>
 <key>CFBundleDevelopmentRegion</key><string>en</string>
 <key>CFBundleDisplayName</key><string>NOVA SMS Shield</string>
+<key>CFBundleIconFiles</key><array><string>AppIcon</string></array>
+<key>CFBundleIcons</key><dict><key>CFBundlePrimaryIcon</key><dict><key>CFBundleIconFiles</key><array><string>AppIcon</string></array><key>UIPrerenderedIcon</key><false/></dict></dict>
 <key>CFBundleExecutable</key><string>$(EXECUTABLE_NAME)</string>
 <key>CFBundleIdentifier</key><string>com.nova.smsshield.app</string>
 <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
