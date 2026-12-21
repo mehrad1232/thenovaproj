@@ -1,1 +1,1 @@
-Trigger GitHub Actions build for NOVA SMS Shield app.
+Re-trigger build with macos-15 runner.
