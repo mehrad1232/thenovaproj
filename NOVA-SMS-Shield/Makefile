@@ -1,5 +1,5 @@
 ARCHS = arm64
-TARGET = iphone:clang:12.4:12.0
+TARGET = iphone:clang:latest:12.0
 INSTALL_TARGET_PROCESSES = MobileSMS
 include $(THEOS)/makefiles/common.mk
 TWEAK_NAME = NOVASMShield
