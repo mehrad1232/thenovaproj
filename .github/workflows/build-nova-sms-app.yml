@@ -1,0 +1,31 @@
+name: Build NOVA SMS Shield IPA
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'NOVA-SMS-Shield-App/**'
+      - '.github/workflows/build-nova-sms-app.yml'
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build unsigned iOS app
+        run: |
+          set -euo pipefail
+          cd NOVA-SMS-Shield-App
+          xcodebuild -project NOVA-SMS-Shield.xcodeproj             -scheme 'NOVA SMS Shield'             -configuration Release             -sdk iphoneos             -derivedDataPath "$RUNNER_TEMP/DerivedData"             IPHONEOS_DEPLOYMENT_TARGET=12.0             CODE_SIGNING_ALLOWED=NO             build
+      - name: Package IPA
+        run: |
+          set -euo pipefail
+          APP="$RUNNER_TEMP/DerivedData/Build/Products/Release-iphoneos/NOVA SMS Shield.app"
+          test -d "$APP"
+          mkdir -p "$RUNNER_TEMP/ipa/Payload"
+          cp -R "$APP" "$RUNNER_TEMP/ipa/Payload/"
+          cd "$RUNNER_TEMP/ipa"
+          /usr/bin/zip -qry "$GITHUB_WORKSPACE/NOVA-SMS-Shield-unsigned.ipa" Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NOVA-SMS-Shield-unsigned-IPA
+          path: NOVA-SMS-Shield-unsigned.ipa
+          if-no-files-found: error
