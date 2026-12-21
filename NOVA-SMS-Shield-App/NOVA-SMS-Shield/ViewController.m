@@ -1,6 +1,7 @@
 #import "ViewController.h"
 #import <sqlite3.h>
 #import <QuartzCore/QuartzCore.h>
+#import <UserNotifications/UserNotifications.h>
 
 @interface NOVAMessage : NSObject
 @property(nonatomic,copy) NSString *sender;
@@ -117,7 +118,11 @@
     if(self.scanning)return;self.scanning=YES;self.statusLabel.text=@"SCANNING UP TO 1,000 RECORDS…";self.scanButton.enabled=NO;self.scanButton.alpha=.55;[self.spinner startAnimating];
     dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED,0),^{NSString *err=nil;NSArray *found=[self readDatabase:&err];dispatch_async(dispatch_get_main_queue(),^{
         self.scanning=NO;self.scanButton.enabled=YES;self.scanButton.alpha=1;[self.spinner stopAnimating];[self.messages removeAllObjects];[self.messages addObjectsFromArray:found];
-        NSInteger high=0;for(NOVAMessage *m in found)if(m.score>=8)high++;self.countLabel.text=[NSString stringWithFormat:@"%lu",(unsigned long)found.count];self.highLabel.text=[NSString stringWithFormat:@"HIGH RISK  %ld",(long)high];
+        NSInteger high=0;NSMutableArray *fresh=[NSMutableArray array];NSMutableSet *seen=[NSMutableSet setWithArray:[NSUserDefaults.standardUserDefaults arrayForKey:@"NOVA.notified"]?:@[]];
+        for(NOVAMessage *m in found)if(m.score>=8){high++;NSString *key=[NSString stringWithFormat:@"%lu",(unsigned long)[[NSString stringWithFormat:@"%@|%@",m.sender,m.body] hash]];if(![seen containsObject:key]){[fresh addObject:m];[seen addObject:key];}}
+        NSArray *keys=seen.allObjects;if(keys.count>500)keys=[keys subarrayWithRange:NSMakeRange(keys.count-500,500)];[NSUserDefaults.standardUserDefaults setObject:keys forKey:@"NOVA.notified"];
+        if(fresh.count){UNMutableNotificationContent *n=[UNMutableNotificationContent new];n.title=@"NOVA detected suspicious SMS";n.body=[NSString stringWithFormat:@"%lu new high-risk message(s). Tap to review.",(unsigned long)fresh.count];n.sound=[UNNotificationSound defaultSound];UNTimeIntervalNotificationTrigger *t=[UNTimeIntervalNotificationTrigger triggerWithTimeInterval:1 repeats:NO];UNNotificationRequest *r=[UNNotificationRequest requestWithIdentifier:[NSString stringWithFormat:@"nova-risk-%lu",(unsigned long)[NSDate date].timeIntervalSince1970] content:n trigger:t];[[UNUserNotificationCenter currentNotificationCenter] addNotificationRequest:r withCompletionHandler:nil];}
+        self.countLabel.text=[NSString stringWithFormat:@"%lu",(unsigned long)found.count];self.highLabel.text=[NSString stringWithFormat:@"HIGH RISK  %ld",(long)high];
         self.statusLabel.text=err?@"DATABASE LOCKED · INSTALL THE JAILBREAK TWEAK":[NSString stringWithFormat:@"SCAN COMPLETE · %@",[NSDateFormatter localizedStringFromDate:[NSDate date] dateStyle:NSDateFormatterNoStyle timeStyle:NSDateFormatterShortStyle]];[self applyFilter];
     });});
 }
