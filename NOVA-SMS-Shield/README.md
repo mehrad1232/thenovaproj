@@ -8,7 +8,7 @@
 <p align="center">
   <img alt="iOS 12.5.8" src="https://img.shields.io/badge/iOS-12.5.8-5865F2?style=for-the-badge">
   <img alt="iPhone 5s" src="https://img.shields.io/badge/Device-iPhone%205s-111827?style=for-the-badge">
-  <img alt="Build" src="https://github.com/mehrad1232/thenovaproj/actions/workflows/build.yml/badge.svg">
+  <img alt="Build" src="https://github.com/mehrad1232/thenovaproj/actions/workflows/build-nova-sms.yml/badge.svg">
 </p>
 
 ## Features
