@@ -1,17 +1,7 @@
-# NOVA SMS Shield
+# NOVA SMS Shield Companion 2.0
 
-Standalone UIKit app source for a jailbroken iPhone 5s running iOS 12.5.8.
+The iOS companion target is built for arm64 devices with iOS 12.0+ and is packaged as an unsigned IPA by GitHub Actions.
 
-- Objective-C / UIKit
-- iOS deployment target 12.0
-- arm64
-- Reads the SMS database at /var/mobile/Library/SMS/sms.db (requires jailbreak-level filesystem access)
-- Stores its NOVA-only hidden-sender list in the app Documents directory
+**Important:** an ordinary sandboxed IPA cannot independently read the protected Messages database or perform system-level SMS blocking. For the jailbroken iPhone 5s workflow, install the NOVA Debian tweak package to run the scanner inside MobileSMS. The companion IPA is not a substitute for that tweak and is not a signed installation package.
 
-## Important limitation
-Apple does not provide public APIs for third-party apps to read the Messages database or block carrier SMS. Database access depends on installation location, process identity, filesystem permissions, and jailbreak policy. **Hide sender** only hides matching entries inside NOVA; it does not block delivery or modify Apple's blocked contacts list.
-
-## Build
-GitHub Actions builds an unsigned IPA for arm64. Download the artifact named **NOVA-SMS-Shield-unsigned-IPA** from the workflow run. An unsigned IPA may need ad-hoc signing or a jailbreak-compatible installation method before it can launch.
-
-The app has not yet been tested on-device.
+See the root `NOVA-SMS-Shield/README.md` for implemented features and limitations.

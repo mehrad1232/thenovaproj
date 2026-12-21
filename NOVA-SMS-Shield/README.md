@@ -1,33 +1,40 @@
-# NOVA SMS Shield
+# NOVA SMS Shield 2.0
 
 <p align="center">
-  <strong>SMS promotion detection for jailbroken iPhone 5s</strong><br>
-  <sub>iOS 12.5.8 · NOVA Glass interface</sub>
+  <strong>On-device SMS intelligence for iPhone 5s</strong><br>
+  <sub>iOS 12.5.8 · arm64 · rootful jailbreak · NOVA Glass UI</sub>
 </p>
 
 <p align="center">
-  <img alt="iOS 12.5.8" src="https://img.shields.io/badge/iOS-12.5.8-5865F2?style=for-the-badge">
+  <img alt="iOS 12" src="https://img.shields.io/badge/iOS-12.5.8-5865F2?style=for-the-badge">
   <img alt="iPhone 5s" src="https://img.shields.io/badge/Device-iPhone%205s-111827?style=for-the-badge">
+  <img alt="Version" src="https://img.shields.io/badge/NOVA-2.0-22C55E?style=for-the-badge">
   <img alt="Build" src="https://github.com/mehrad1232/thenovaproj/actions/workflows/build-nova-sms.yml/badge.svg">
 </p>
 
-## Features
-- Reads recent SMS text from the iOS SMS database inside MobileSMS.
-- Scores Persian and English promotions using discount terms, percentages, links and emoji patterns.
-- Shows sender IDs, previews and a multi-select dashboard.
-- Maintains a local NOVA sender list with block/unblock actions.
-- Remove selected senders from the current results list.
+## 2.0 highlights
+- Rebuilt NOVA dashboard inside MobileSMS, with a compact dark glass interface.
+- Scans the latest 1,000 text-bearing SMS database records off the main thread.
+- Persian/Arabic digit normalization and Arabic Yeh/Kaf normalization.
+- Stronger Persian + English risk scoring: phishing language, financial requests, suspicious links, URL shorteners, urgency and promotional phrases.
+- Verification-code messages receive a small false-positive reduction unless other strong signals exist.
+- Search by sender, body, or detection reason; All / Risk / Blocked views.
+- Persistent sender selection and local blocklist with Block / Unblock actions.
+- Automatic rescans at 2, 5, or 15 minute intervals while MobileSMS is open.
+- Scan status, suspicious-message count and high-risk count.
 
-## Important limitations
-The local NOVA block list is **not carrier-level SMS blocking**. This initial build records selected senders locally; it does not prevent network delivery, delete original SMS records, or modify Apple's system-wide blocked contacts list. Remove only affects the current results view.
+## Important truth about blocking
+The local blocklist is currently a NOVA classification/list feature. It does **not** stop the carrier from delivering SMS, delete messages, or guarantee system-wide suppression. The iOS 12 private Messages APIs required for reliable message-delivery interception vary by build and need device-level validation before they can safely be hooked. NOVA does not pretend otherwise.
 
-The SMS database schema and private Messages UI classes can vary by iOS build. Use a device backup and a compatible rootful jailbreak with MobileSubstrate.
+## Automation limits
+Automatic scanning is scheduled only while MobileSMS remains active. iOS may suspend the app when it is closed; this build does not claim an always-running daemon or guaranteed hourly reports.
 
 ## Build
-GitHub Actions uses Theos and an iPhoneOS SDK to build an arm64 Debian package. Run the workflow manually from Actions or push changes under this project directory. The generated package is uploaded as a workflow artifact.
+GitHub Actions builds an arm64 Debian package with Theos. The IPA workflow also packages the companion UIKit app. Install the Debian package through your jailbreak package manager; keep a device backup before testing private-API tweaks.
 
-## Files
-- Makefile — Theos build configuration
-- control — Debian package metadata
-- Tweak.xm — SMS scan, scoring and dashboard
-- .github/workflows/build.yml — automated build
+## Project files
+- `Tweak.xm` — in-app dashboard, scanner and local list
+- `Makefile` — Theos configuration
+- `control` — Debian package metadata
+- `.github/workflows/build-nova-sms.yml` — tweak build
+- `NOVA-SMS-Shield-App/` — companion IPA project
