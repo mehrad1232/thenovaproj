@@ -13,8 +13,8 @@ static void NOVAWriteStore(NSDictionary *d) {
 static NSString *NOVANormalize(NSString *value) {
     if (!value) return @"";
     NSMutableString *s=[value.lowercaseString mutableCopy];
-    NSDictionary *digits=@{@ "۰":@"0",@ "۱":@"1",@ "۲":@"2",@ "۳":@"3",@ "۴":@"4",@ "۵":@"5",@ "۶":@"6",@ "۷":@"7",@ "۸":@"8",@ "۹":@"9",
-                           @ "٠":@"0",@ "١":@"1",@ "٢":@"2",@ "٣":@"3",@ "٤":@"4",@ "٥":@"5",@ "٦":@"6",@ "٧":@"7",@ "٨":@"8",@ "٩":@"9"};
+    NSDictionary *digits=@{@"۰":@"0",@"۱":@"1",@"۲":@"2",@"۳":@"3",@"۴":@"4",@"۵":@"5",@"۶":@"6",@"۷":@"7",@"۸":@"8",@"۹":@"9",
+                           @"٠":@"0",@"١":@"1",@"٢":@"2",@"٣":@"3",@"٤":@"4",@"٥":@"5",@"٦":@"6",@"٧":@"7",@"٨":@"8",@"٩":@"9"};
     [digits enumerateKeysAndObjectsUsingBlock:^(NSString *k,NSString *v,BOOL *stop){[s replaceOccurrencesOfString:k withString:v options:0 range:NSMakeRange(0,s.length)];}];
     [s replaceOccurrencesOfString:@"ي" withString:@"ی" options:0 range:NSMakeRange(0,s.length)];
     [s replaceOccurrencesOfString:@"ك" withString:@"ک" options:0 range:NSMakeRange(0,s.length)];
