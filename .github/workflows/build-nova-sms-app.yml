@@ -5,16 +5,22 @@ on:
     paths:
       - 'NOVA-SMS-Shield-App/**'
       - '.github/workflows/build-nova-sms-app.yml'
+concurrency:
+  group: nova-sms-shield-app-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   build:
-    runs-on: macos-14
+    runs-on: macos-15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - name: Show Xcode version
+        run: xcodebuild -version
       - name: Build unsigned iOS app
         run: |
           set -euo pipefail
           cd NOVA-SMS-Shield-App
-          xcodebuild -project NOVA-SMS-Shield.xcodeproj             -scheme 'NOVA SMS Shield'             -configuration Release             -sdk iphoneos             -derivedDataPath "$RUNNER_TEMP/DerivedData"             IPHONEOS_DEPLOYMENT_TARGET=12.0             CODE_SIGNING_ALLOWED=NO             build
+          xcodebuild -project NOVA-SMS-Shield.xcodeproj -scheme 'NOVA SMS Shield' -configuration Release -sdk iphoneos -derivedDataPath "$RUNNER_TEMP/DerivedData" IPHONEOS_DEPLOYMENT_TARGET=12.0 CODE_SIGNING_ALLOWED=NO build
       - name: Package IPA
         run: |
           set -euo pipefail
