@@ -1,4 +1,4 @@
-# NOVA SMS Shield 2.0
+# NOVA SMS Shield 3.0
 
 <p align="center">
   <strong>On-device SMS intelligence for iPhone 5s</strong><br>
@@ -8,8 +8,7 @@
 <p align="center">
   <img alt="iOS 12" src="https://img.shields.io/badge/iOS-12.5.8-5865F2?style=for-the-badge">
   <img alt="iPhone 5s" src="https://img.shields.io/badge/Device-iPhone%205s-111827?style=for-the-badge">
-  <img alt="Version" src="https://img.shields.io/badge/NOVA-2.0-22C55E?style=for-the-badge">
-  <img alt="Build" src="https://github.com/mehrad1232/thenovaproj/actions/workflows/build-nova-sms.yml/badge.svg">
+  <img alt="Version 3.0.0novaproj/actions/workflows/build-nova-sms.yml/badge.svg">
 </p>
 
 ## 2.0 highlights

@@ -129,9 +129,9 @@ static NSArray<NOVAItem *> *NOVAScan(void) {
     self.navigationController.navigationBar.barStyle=UIBarStyleBlack;
     self.navigationController.navigationBar.tintColor=self.accent;
     UIView *hero=[UIView new];hero.backgroundColor=self.panel;hero.layer.cornerRadius=18;hero.translatesAutoresizingMaskIntoConstraints=NO;[self.view addSubview:hero];
-    UILabel *brand=[self label:@"NOVA  /  SMS INTELLIGENCE" size:18 color:UIColor.whiteColor weight:UIFontWeightBold];
+    UILabel *brand=[self label:@"NOVA  /  SMS INTELLIGENCE 3.0" size:18 color:UIColor.whiteColor weight:UIFontWeightBold];
     brand.translatesAutoresizingMaskIntoConstraints=NO;[hero addSubview:brand];
-    UILabel *sub=[self label:@"ON-DEVICE ANALYSIS  ·  iOS 12" size:10 color:self.accent weight:UIFontWeightBold];
+    UILabel *sub=[self label:@"JAILBREAK EDITION  ·  iOS 12.5.8" size:10 color:self.accent weight:UIFontWeightBold];
     sub.translatesAutoresizingMaskIntoConstraints=NO;[hero addSubview:sub];
     self.total=[self label:@"0" size:30 color:UIColor.whiteColor weight:UIFontWeightBold];self.total.translatesAutoresizingMaskIntoConstraints=NO;[hero addSubview:self.total];
     UILabel *totalCaption=[self label:@"SUSPICIOUS MESSAGES" size:9 color:[UIColor colorWithWhite:.7 alpha:1] weight:UIFontWeightBold];totalCaption.translatesAutoresizingMaskIntoConstraints=NO;[hero addSubview:totalCaption];
@@ -141,8 +141,8 @@ static NSArray<NOVAItem *> *NOVAScan(void) {
     self.search=[[UISearchBar alloc] initWithFrame:CGRectZero];self.search.delegate=self;self.search.placeholder=@"Search sender, text or signal";self.search.barStyle=UIBarStyleBlack;self.search.translucent=NO;self.search.backgroundImage=[UIImage new];self.search.backgroundColor=self.view.backgroundColor;self.search.translatesAutoresizingMaskIntoConstraints=NO;[self.view addSubview:self.search];
     self.filter=[[UISegmentedControl alloc] initWithItems:@[@"All",@"Risk",@"Blocked"]];self.filter.selectedSegmentIndex=0;self.filter.translatesAutoresizingMaskIntoConstraints=NO;[self.filter addTarget:self action:@selector(refreshList) forControlEvents:UIControlEventValueChanged];[self.view addSubview:self.filter];
     UIStackView *actions=[[UIStackView alloc] initWithArrangedSubviews:@[
-        [self button:@"BLOCK" color:[UIColor colorWithRed:.42 green:.30 blue:.82 alpha:1] action:@selector(blockSelected)],
-        [self button:@"UNBLOCK" color:[UIColor colorWithRed:.12 green:.48 blue:.43 alpha:1] action:@selector(unblockSelected)],
+        [self button:@"LOCAL BLOCK" color:[UIColor colorWithRed:.42 green:.30 blue:.82 alpha:1] action:@selector(blockSelected)],
+        [self button:@"REMOVE" color:[UIColor colorWithRed:.12 green:.48 blue:.43 alpha:1] action:@selector(unblockSelected)],
         [self button:@"SETTINGS" color:[UIColor colorWithRed:.20 green:.25 blue:.36 alpha:1] action:@selector(openSettings)]
     ]];actions.axis=UILayoutConstraintAxisHorizontal;actions.spacing=8;actions.distribution=UIStackViewDistributionFillEqually;actions.translatesAutoresizingMaskIntoConstraints=NO;[self.view addSubview:actions];
     self.table=[[UITableView alloc] initWithFrame:CGRectZero style:UITableViewStylePlain];self.table.backgroundColor=UIColor.clearColor;self.table.separatorColor=[UIColor colorWithWhite:1 alpha:.08];self.table.dataSource=self;self.table.delegate=self;self.table.rowHeight=94;self.table.translatesAutoresizingMaskIntoConstraints=NO;[self.view addSubview:self.table];

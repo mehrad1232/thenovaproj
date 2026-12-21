@@ -1,6 +1,6 @@
 Package: com.nova.smsshield
 Name: NOVA SMS Shield
-Version: 2.0.0
+Version: 3.0.0
 Architecture: iphoneos-arm
 Description: NOVA SMS intelligence dashboard for rootful jailbroken iOS 12 devices.
 Maintainer: NOVA

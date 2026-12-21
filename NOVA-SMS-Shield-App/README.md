@@ -1,7 +1,13 @@
-# NOVA SMS Shield Companion 2.0
+# NOVA SMS Shield 3.0.0
 
-The iOS companion target is built for arm64 devices with iOS 12.0+ and is packaged as an unsigned IPA by GitHub Actions.
+A redesigned iOS 12 companion dashboard for the NOVA jailbreak tweak.
 
-**Important:** an ordinary sandboxed IPA cannot independently read the protected Messages database or perform system-level SMS blocking. For the jailbroken iPhone 5s workflow, install the NOVA Debian tweak package to run the scanner inside MobileSMS. The companion IPA is not a substitute for that tweak and is not a signed installation package.
+- New 3.0 interface and visible version label.
+- Asynchronous scan UI with a real scan status and database error state.
+- Persian/Arabic digit and character normalization.
+- Risk scoring for phishing language, suspicious URLs, URL shorteners and financial requests.
+- Search, high-risk filter, persistent sender watchlist and automation settings.
 
-See the root `NOVA-SMS-Shield/README.md` for implemented features and limitations.
+**Important:** a normally signed/sandboxed IPA cannot read the protected Messages database on iOS. The companion app will therefore report that the database is locked unless installed in a privileged jailbreak environment. For the working Messages integration, install the NOVA DEB tweak. The local watchlist is not a system SMS block and does not stop carrier delivery.
+
+The unsigned IPA is for testing/signing only; the DEB is the jailbreak integration.
