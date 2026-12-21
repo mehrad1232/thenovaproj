@@ -13,6 +13,10 @@ jobs:
         working-directory: NOVA-SMS-Shield
     steps:
       - uses: actions/checkout@v4
+      - name: Install ldid
+        run: |
+          brew install ldid
+          command -v ldid
       - name: Install Theos and SDK
         run: |
           git clone --depth 1 https://github.com/theos/theos.git "$HOME/theos"
